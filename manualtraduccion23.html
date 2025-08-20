@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manual - Especificación Belt Bridle 1800ΩBB-Ⅲ</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --panel:#0f172a;
+    --panel-2:#111a2e;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --accent:#3b82f6;
+    --accent-2:#60a5fa;
+    --border:#1f2a44;
+    --success:#10b981;
+    --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg, var(--bg), #0a0f1c 35%, #09101c 100%);
+    color:var(--text);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+    line-height:1.5;
+  }
+  .app{
+    min-height:100%;
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+  }
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(8px);
+    background:rgba(10,15,28,0.75);
+    border-bottom:1px solid var(--border);
+  }
+  .container{max-width:1100px; margin:0 auto; padding:16px}
+  .brand{
+    display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.3px;
+  }
+  .logo{
+    width:32px; height:32px; border-radius:8px;
+    background: radial-gradient(circle at 30% 30%, var(--accent-2), var(--accent) 60%, transparent 61%) padding-box,
+                conic-gradient(from 40deg, #0d1b2a, #0d1b2a) border-box;
+    box-shadow: 0 0 0 2px var(--border), 0 8px 30px rgba(59,130,246,0.2);
+  }
+  nav{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .nav-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--border);
+    color:var(--text); text-decoration:none;
+    padding:10px 14px; border-radius:12px;
+    transition:.2s ease; cursor:pointer;
+  }
+  .nav-btn:hover{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(59,130,246,.15) }
+  .nav-btn.primary{ background:linear-gradient(180deg, rgba(59,130,246,.22), rgba(59,130,246,.10)); border-color:rgba(59,130,246,.5) }
+  .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:.85em; color:var(--muted); border:1px solid var(--border); padding:2px 6px; border-radius:6px; background:rgba(255,255,255,0.03)}
+  main{ padding:24px 16px }
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+    border:1px solid var(--border);
+    border-radius:16px; padding:18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.25);
+  }
+  h1{ font-size: clamp(1.25rem, 1.2rem + 1.2vw, 1.8rem); margin:.2rem 0 0.5rem }
+  h2{ font-size: clamp(1.05rem, 1rem + 0.9vw, 1.4rem); color:var(--accent-2); margin:0 0 .25rem }
+  p.lead{ color:var(--muted); margin:0 }
+  .meta{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0 6px;
+  }
+  .meta .chip{
+    background:rgba(59,130,246,0.09);
+    border:1px dashed rgba(59,130,246,0.5);
+    color:#cfe1ff; padding:8px 10px; border-radius:10px; font-size:.92rem;
+  }
+  .table-wrap{
+    margin-top:18px; overflow:auto; border-radius:14px; border:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(16,24,40,.35), rgba(8,13,23,.35));
+  }
+  table{ width:100%; border-collapse:separate; border-spacing:0 }
+  thead th{
+    position:sticky; top:0;
+    background: linear-gradient(180deg, rgba(59,130,246,.18), rgba(59,130,246,.08));
+    color:#dbeafe; text-align:left; padding:14px 12px; font-weight:700;
+    border-bottom:1px solid var(--border);
+  }
+  tbody td{
+    padding:12px; border-bottom:1px solid var(--border); vertical-align:top;
+  }
+  tbody tr:hover{ background: rgba(59,130,246,0.06) }
+  .muted{ color:var(--muted) }
+  footer{
+    border-top:1px solid var(--border);
+    background:rgba(7,11,20,.8);
+  }
+  .footer-grid{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+  .note{ font-size:.95rem; color:var(--muted) }
+  .spacer{ height:12px }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0 }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:1rem">Manual de Especificación</div>
+          <div style="font-size:.85rem; color:var(--muted)">Belt Bridle JDC 1800ΩBB-Ⅲ (Omega)</div>
+        </div>
+      </div>
+      <nav aria-label="Navegación de páginas">
+        <a class="nav-btn" href="manualtraduccion22.html" id="btnPrev" title="Página anterior (←)">
+          ← Anterior <span class="kbd">←</span>
+        </a>
+        <a class="nav-btn primary" href="manualtraduccion24.html" id="btnNext" title="Página siguiente (→)">
+          Siguiente <span class="kbd">→</span> →
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="card">
+        <h1>Especificación técnica</h1>
+        <p class="lead">Equipo: <strong>1800ΩBB-Ⅲ Belt Bridle, tipo Omega</strong> — Fabricante: <strong>JDC</strong></p>
+        <div class="meta">
+          <div class="chip">Aplicación: Línea de lámina con recubrimiento superficial</div>
+          <div class="chip">Cinturón: Resina sintética</div>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Tabla de especificaciones — superior vs. inferior">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30%">Ítem</th>
+                <th>Superior</th>
+                <th>Inferior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tipo de material</strong></td>
+                <td>Hoja de acero con recubrimiento superficial (no engrasada)</td>
+                <td>Hoja de acero con recubrimiento superficial (engrasada)</td>
+              </tr>
+              <tr>
+                <td><strong>Espesor de lámina</strong></td>
+                <td>0.27 ～ 3.2 mm</td>
+                <td>0.27 ～ 3.2 mm</td>
+              </tr>
+              <tr>
+                <td><strong>Ancho máximo del producto</strong></td>
+                <td>1,850 mm</td>
+                <td>1,850 mm</td>
+              </tr>
+              <tr>
+                <td><strong>Ancho útil del equipo</strong></td>
+                <td>2,000 mm</td>
+                <td>2,000 mm</td>
+              </tr>
+              <tr>
+                <td><strong>Número máximo de cortes (slits)</strong></td>
+                <td>25 líneas</td>
+                <td>25 líneas</td>
+              </tr>
+              <tr>
+                <td><strong>Velocidad máxima de la banda</strong></td>
+                <td>200 m/min</td>
+                <td>200 m/min</td>
+              </tr>
+              <tr>
+                <td><strong>Fuerza máxima generada</strong></td>
+                <td>3,000 kg</td>
+                <td>3,000 kg</td>
+              </tr>
+              <tr>
+                <td><strong>Distancia mínima</strong></td>
+                <td>31 mm</td>
+                <td>31 mm</td>
+              </tr>
+              <tr>
+                <td><strong>Dimensiones de corte</strong></td>
+                <td>28 mm × 59 líneas</td>
+                <td>28 mm × 59 líneas</td>
+              </tr>
+              <tr>
+                <td><strong>Tipo de cinturón</strong></td>
+                <td>Banda de resina sintética</td>
+                <td>Banda de resina sintética</td>
+              </tr>
+              <tr>
+                <td><strong>Operación de cambio de correa</strong></td>
+                <td>Manual</td>
+                <td>Manual</td>
+              </tr>
+              <tr>
+                <td><strong>Verificación de correa y producto</strong></td>
+                <td>Inspección visual</td>
+                <td>Inspección visual</td>
+              </tr>
+              <tr>
+                <td><strong>Sistema de corte de transmisión</strong></td>
+                <td>Drive cut</td>
+                <td>Drive cut</td>
+              </tr>
+              <tr>
+                <td><strong>Sistema de enfriamiento</strong></td>
+                <td>Enfriamiento por agua en circulación (radiador)</td>
+                <td>Enfriamiento por agua en circulación (radiador)</td>
+              </tr>
+              <tr>
+                <td><strong>Fuente hidráulica (operación)</strong></td>
+                <td>80 mm (válvula solenoide hidráulica)</td>
+                <td>80 mm (válvula solenoide hidráulica)</td>
+              </tr>
+              <tr>
+                <td><strong>Fuente de energía (referencia)</strong></td>
+                <td>AC 200 V / DC / 3φ 50 Hz 60 A / 1φ 50 Hz 15 A</td>
+                <td>AC 200 V / DC / 3φ 50 Hz 60 A / 1φ 50 Hz 15 A</td>
+              </tr>
+              <tr>
+                <td><strong>Notas especiales</strong></td>
+                <td colspan="2">1) La operación de desplazamiento (shift) de la correa es manual. 2) Verifique visualmente la relación entre la correa y el producto.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spacer"></div>
+        <h2>Observaciones</h2>
+        <ul class="muted">
+          <li>Valores eléctricos indicados como referencia.</li>
+          <li>Para operación segura, confirme presión hidráulica y estado del sistema de enfriamiento.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="note">© Manual traducido | Tema oscuro con azul</div>
+      <nav aria-label="Navegación de páginas - pie">
+        <a class="nav-btn" href="manualtraduccion22.html">← Anterior</a>
+        <a class="nav-btn primary" href="manualtraduccion24.html">Siguiente →</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Navegación con flechas del teclado
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      window.location.href = 'manualtraduccion0.html';
+    } else if (e.key === 'ArrowRight') {
+      window.location.href = 'manualtraduccion1.html';
+    }
+  });
+</script>
+</body>
+</html>

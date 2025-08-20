@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manual Traducción - Página 5 (Operación Automática)</title>
+  <style>
+    :root{
+      --bg:#0d1117; --card:#161b22; --text:#c9d1d9; --muted:#8b949e; --blue:#58a6ff; --line:#30363d; --ok:#1f6feb;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,Helvetica,sans-serif}
+    .container{max-width:1100px;margin:auto;padding:32px}
+    h1,h2{color:var(--blue);text-align:center;margin:0 0 18px}
+    .legend{font-size:13px;color:var(--muted);margin:6px 0 18px;text-align:center}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 12px rgba(88,166,255,.15);padding:18px}
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:12px}
+    thead th{position:sticky;top:0;background:linear-gradient(180deg,#0f1520,#0d1117);color:var(--blue);font-weight:700}
+    th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;font-size:14px;line-height:1.5}
+    tbody tr:nth-child(odd){background:rgba(88,166,255,.03)}
+    td.center,th.center{text-align:center}
+    .ok{display:inline-block;min-width:1.8rem;text-align:center;color:#fff;background:var(--ok);border-radius:6px;padding:2px 8px;font-weight:700}
+    .warn{display:inline-block;min-width:1.8rem;text-align:center;color:#fff;background:#d29922;border-radius:6px;padding:2px 8px;font-weight:700}
+    .note{font-size:13px;color:var(--muted);margin-top:10px}
+    .navigation{display:flex;justify-content:space-between;margin-top:28px}
+    .navigation a{text-decoration:none;background:var(--card);padding:12px 20px;border-radius:12px;color:var(--blue);font-weight:700;border:1px solid var(--line);transition:.25s}
+    .navigation a:hover{background:var(--blue);color:#0d1117}
+    .small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Especificación de Cotización</h1>
+    <h2>5. Operación Automática de la Línea</h2>
+    <p class="legend">Leyenda: <span class="ok">○</span> = Automático · <span class="warn">MAN</span> = Requiere intervención manual</p>
+
+    <div class="card">
+      <table aria-label="Operaciones automáticas y manuales de la línea">
+        <thead>
+          <tr>
+            <th style="width:34%">Proceso / Equipo</th>
+            <th class="center" style="width:12%">Automático</th>
+            <th class="center" style="width:14%">Manual</th>
+            <th>Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Inserción / medición / carros -->
+          <tr>
+            <td><strong>Inserción de bobina</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Incluye inserción automática y medición de bobina. El carro de bobina de entrada realiza <em>auto inserción</em> y <em>auto descarga</em>.</td>
+          </tr>
+
+          <!-- Enhebrado /通板 -->
+          <tr>
+            <td><strong>Alimentación / Enhebrado (通板)</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center"><span class="warn">MAN</span></td>
+            <td>
+              Automática en: Uncoiler → Four-roll; (salida superior) Uncoiler → Pinch intermedio → Chopper → Recoiler.
+              En <strong>salida inferior</strong> se requiere intervención del operador.
+            </td>
+          </tr>
+
+          <!-- Loop No.1 -->
+          <tr>
+            <td><strong>Formación de bucle No.1</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Control automático del bucle No.1.</td>
+          </tr>
+
+          <!-- Rebobinado -->
+          <tr>
+            <td><strong>Rebobinado de bobina</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>a) Desde cizalla hidráulica de entrada hasta Uncoiler. b) Desde cizalla de entrada hasta <em>auto descarga</em> del carro.</td>
+          </tr>
+
+          <!-- Operación de línea -->
+          <tr>
+            <td><strong>Operación de línea</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Paro por longitud establecida y cálculo automático del diámetro de bobina.</td>
+          </tr>
+
+          <!-- End pad -->
+          <tr>
+            <td><strong>Tratamiento final</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Secuencia desde Uncoiler hasta el <em>end pad</em>.</td>
+          </tr>
+
+          <!-- Four-roll & bend-roll -->
+          <tr>
+            <td><strong>Four-roll / Bend-roll</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Ajuste automático de presión y de la cantidad de presión del bend-roll.</td>
+          </tr>
+
+          <!-- Cizalla entrada -->
+          <tr>
+            <td><strong>Cizalla hidráulica de entrada</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Corte automático: por longitud establecida, por división de bobina, por número de hojas y por señal del sistema de inspección de superficie. Ajuste de holgura.</td>
+          </tr>
+
+          <!-- Side guide -->
+          <tr>
+            <td><strong>Guías laterales</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Apertura automática en función del <em>ancho medido de bobina</em> (+α); ajuste tras el paso según ancho de lámina.</td>
+          </tr>
+
+          <!-- Slitter -->
+          <tr>
+            <td><strong>Slitter</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Ajuste de lap, <em>montaje automático de cuchillas</em> y sujeción tipo <em>Star Clamp</em>.</td>
+          </tr>
+
+          <!-- Chopper -->
+          <tr>
+            <td><strong>Chopper</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Posicionamiento de cuchilla, ajuste de holgura y <em>ajuste de tensión</em>.</td>
+          </tr>
+
+          <!-- Belt Bridle -->
+          <tr>
+            <td><strong>Belt Bridle</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td><em>Ajuste de tensión</em> y <em>auto set</em>.</td>
+          </tr>
+
+          <!-- Separator No.4 -->
+          <tr>
+            <td><strong>Separador No.4</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center"><span class="warn">MAN</span></td>
+            <td><em>Auto set</em>; la (des)instalación del <em>anillo de goma intermedio</em> es manual.</td>
+          </tr>
+
+          <!-- Non-contact lift & Aux rolls -->
+          <tr>
+            <td><strong>Ascenso sin contacto / Rodillos auxiliares</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Subida automática sin contacto y soporte por rodillos auxiliares.</td>
+          </tr>
+
+          <!-- Tablas de salida -->
+          <tr>
+            <td><strong>Mesas de salida</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Elevación y entrada/salida con <em>auto set</em>.</td>
+          </tr>
+
+          <!-- Peines -->
+          <tr>
+            <td><strong>Peines de sujeción</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Posicionamiento de peines y <em>selección automática</em> entre tipo A o B.</td>
+          </tr>
+
+          <!-- Deflector roll (mencionado en la matriz) -->
+          <tr>
+            <td><strong>Deflector roll</strong></td>
+            <td class="center"><span class="ok">○</span></td>
+            <td class="center">—</td>
+            <td>Integrado en la secuencia de la línea.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">
+        Resumen fiel del cuadro original: operaciones automáticas (○) y puntos con intervención manual —como la <strong>salida inferior</strong> durante el enhebrado y la (des)instalación del <strong>anillo de goma</strong> en el Separador No.4— quedan señalados explícitamente.
+      </p>
+      <p class="small">Fuente: Especificación original “自動運転（Operación automática）” del PDF 6.:contentReference[oaicite:0]{index=0}</p>
+    </div>
+
+    <div class="navigation">
+      <a href="manualtraduccion4.html">⬅ Página Anterior</a>
+      <a href="manualtraduccion6.html">Página Siguiente ➡</a>
+    </div>
+  </div>
+</body>
+</html>

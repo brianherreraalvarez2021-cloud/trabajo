@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Manual Traducción - Página 16 (v2)</title>
+  <style>
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px;
+    }
+    h1, h2 {
+      color: #58a6ff;
+      text-align: center;
+    }
+    ul {
+      margin: 20px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #30363d;
+      padding: 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #161b22;
+      color: #58a6ff;
+    }
+    tr:nth-child(even) {
+      background-color: #161b22;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+    .navigation a {
+      text-decoration: none;
+      background: #161b22;
+      padding: 12px 24px;
+      border-radius: 12px;
+      color: #58a6ff;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .navigation a:hover {
+      background: #58a6ff;
+      color: #0d1117;
+    }
+    .card {
+      background: #161b22;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      box-shadow: 0px 0px 12px rgba(88, 166, 255, 0.3);
+    }
+    .note {
+      font-size: 13px;
+      color: #8b949e;
+    }
+    .img-cell img {
+      max-height: 60px;
+      width: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Especificación de Cotización</h1>
+    <h2>16. Slitter (Cortadora Longitudinal)</h2>
+
+    <div class="card">
+      <h3>1) Tipo</h3>
+      <p>Slitter con cambio automático de cuchillas, tipo espaciador.</p>
+    </div>
+
+    <div class="card">
+      <h3>2) Árboles (Arbors)</h3>
+      <ul>
+        <li>Dimensiones: Φ300 × 1,911 mm (longitud efectiva, a definir en diseño detallado).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3) Cuchillas</h3>
+      <ul>
+        <li>Diámetro interior: Φ300 mm</li>
+        <li>Diámetro exterior inicial: Φ420 ～ Φ390 mm</li>
+        <li>Espesor: 10 mm (1 tipo)</li>
+        <li>Acabado en un lado para evitar acumulación de aceite.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>4) Espaciadores</h3>
+      <ul>
+        <li>Diámetro: Φ300 × Φ350 mm</li>
+        <li>Espesores disponibles:
+          <ul>
+            <li>10 ～ 19 mm (espaciadores estándar)</li>
+            <li>10.1 ～ 10.9 mm (ajuste fino)</li>
+            <li>10.025 mm (microajuste)</li>
+            <li>20 mm (espaciadores de relleno)</li>
+          </ul>
+        </li>
+        <li>Acabado en un lado para evitar acumulación de aceite.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>5) Espaciadores con Anillo de Goma</h3>
+      <ul>
+        <li>Dimensiones: Φ300 (interior) × Φ350 (exterior)</li>
+        <li>Espesor: 20 mm</li>
+        <li>Nota: En función del ancho de la lámina, puede que no se inserten en el lado de inversa.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>6) Parámetros del Corte</h3>
+      <table>
+        <tr>
+          <th>Condición</th>
+          <th>Espesor de Cuchilla</th>
+          <th>Ancho mínimo de producto (mm)</th>
+          <th>Pitch de holgura</th>
+          <th>Holgura mínima</th>
+          <th>Pitch mínimo de corte</th>
+          <th>Dimensión cuchilla inversa</th>
+          <th>Cuchilla superior, inferior y patrón</th>
+        </tr>
+        <tr>
+          <td>Sin anillo de goma</td>
+          <td>10</td>
+          <td>40.2</td>
+          <td>0.025</td>
+          <td>0.025</td>
+          <td>0.1</td>
+          <td>40</td>
+          <td class="img-cell"><img src="cuchilla-sin-anillo.png" alt="Cuchilla superior, inferior y patrón - sin anillo"></td>
+        </tr>
+        <tr>
+          <td>1 anillo</td>
+          <td>10</td>
+          <td>60.2</td>
+          <td>0.025</td>
+          <td>0.025</td>
+          <td>0.1</td>
+          <td>60</td>
+          <td class="img-cell"><img src="cuchilla-1-anillo.png" alt="Cuchilla superior, inferior y patrón - 1 anillo"></td>
+        </tr>
+        <tr>
+          <td>2 anillos</td>
+          <td>10</td>
+          <td>80.2</td>
+          <td>0.025</td>
+          <td>0.025</td>
+          <td>0.1</td>
+          <td>80</td>
+          <td class="img-cell"><img src="cuchilla-2-anillos.png" alt="Cuchilla superior, inferior y patrón - 2 anillos"></td>
+        </tr>
+      </table>
+    </div>
+
+    <p class="note">※ El ancho mínimo de producto varía según el espesor de la lámina y la holgura. (Ver especificaciones detalladas del Slitter con cambio automático).</p>
+
+    <div class="navigation">
+      <a href="manualtraduccion15.html">⬅ Página Anterior</a>
+      <a href="manualtraduccion17.html">Página Siguiente ➡</a>
+    </div>
+  </div>
+</body>
+</html>
