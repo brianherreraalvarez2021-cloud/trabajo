@@ -1,84 +1,134 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Manual Traducción</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SL3 – Capacidades del Slitter (tabla unificada)</title>
   <style>
-    body {
-      background-color: #0d1117;
-      color: #c9d1d9;
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 30px;
-    }
-    h1, h2 {
-      color: #58a6ff;
-      text-align: center;
-    }
-    p {
-      line-height: 1.6;
-      margin: 10px 0;
-    }
-    .navigation {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 40px;
-    }
-    .navigation a {
-      text-decoration: none;
-      background: #161b22;
-      padding: 12px 24px;
-      border-radius: 12px;
-      color: #58a6ff;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-    .navigation a:hover {
-      background: #58a6ff;
-      color: #0d1117;
-    }
-    .card {
-      background: #161b22;
-      padding: 20px;
-      border-radius: 15px;
-      margin: 20px 0;
-      box-shadow: 0px 0px 12px rgba(88, 166, 255, 0.3);
-    }
+    :root{--bg:#0b1220;--panel:#121a2b;--muted:#94a3b8;--card:#0f172a;--accent:#22c55e;--ring:#334155;--text:#e5e7eb;--warn:#ef4444}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0b1220,#0b1220 60%,#0a0f1a);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--text)}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.75);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--ring)}
+    .wrap{max-width:1200px;margin:auto;padding:18px}
+    h1{margin:0;font-weight:700;letter-spacing:.3px;font-size:clamp(20px,3.6vw,30px)}
+    h2{margin:28px 0 10px;font-size:20px}
+    p,li{color:var(--muted)}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid var(--ring);border-radius:16px;box-shadow:0 6px 30px rgba(0,0,0,.25)}
+    .card .inner{padding:18px}
+
+    .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+    .spec{padding:12px;border:1px dashed var(--ring);border-radius:12px}
+    .spec b{display:block;font-size:13px;color:#cbd5e1}
+
+    table{width:100%;border-collapse:separate;border-spacing:0}
+    thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+    th,td{border-bottom:1px solid var(--ring);border-right:1px solid var(--ring);padding:8px 10px;text-align:center}
+    th:first-child,td:first-child{border-left:1px solid var(--ring)}
+    tbody tr:nth-child(odd) td{background:rgba(255,255,255,.02)}
+    td[contenteditable="true"]{background:rgba(34,197,94,.06)}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--ring);font-size:12px;color:#cbd5e1}
+    .muted{color:var(--muted)}
+    .small{font-size:12px}
+    footer{padding:30px 0;color:var(--muted)}
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Especificación de Cotización</h1>
-    <h2>Línea de Corte Longitudinal (Slitter Line)</h2>
-
-    <div class="card">
-      <p><strong>No. de Documento:</strong> L23000</p>
-      <p><strong>Código:</strong> B-01321-1</p>
-      <p><strong>Espesor:</strong> 0.27t ～ 3.2t</p>
-      <p><strong>Dimensiones:</strong> mm × 1,850W mm</p>
+  <header>
+    <div class="wrap">
+      <h1>SL3 – Capacidades del Slitter</h1>
+      <p class="muted">Traducción resumida del documento original (2024-07-10) y <b>tabla unificada sin botones</b> que integra alta y baja velocidad.</p>
     </div>
+  </header>
 
-    <div class="card">
-      <p><strong>Cliente:</strong> Kabushiki Kaisha Metal One</p>
-      <p><strong>Dirección:</strong> 5-19-3, Komaoka, Tsurumi-ku, Yokohama-shi, Kanagawa, Japón</p>
-      <p><strong>Teléfono (FAX):</strong> 045(580)1161</p>
-    </div>
+  <main class="wrap">
+    <section class="card">
+      <div class="inner">
+        <h2>Resumen traducido</h2>
+        <div class="specs mt">
+          <div class="spec"><b>Espesor de lámina</b> 0.27 – 3.2 mm</div>
+          <div class="spec"><b>Ancho de lámina</b> 500 – 1850 mm</div>
+          <div class="spec"><b>Velocidad de línea</b> Alta 200 m/min · Baja 100 m/min</div>
+          <div class="spec"><b>Árbol (arbor)</b> Ø300 × 1911 mm (longitud efectiva)</div>
+          <div class="spec"><b>Cuchillas</b> Øinterno 300 mm · Øexterno 420→390 mm · Separador 10 mm</div>
+          <div class="spec"><b>Parámetros de motor</b> ACV 90 kW · 750/1500 rpm</div>
+          <div class="spec"><b>Capacidad máxima</b> <span class="badge">25 tiras / 26 cortes</span></div>
+        </div>
 
-    <div class="card">
-      <p><strong>Fabricante:</strong> KYOWA CO., LTD. (Kabushiki Kaisha Kyowa Seisakusho)</p>
-      <p><strong>Teléfono:</strong> 045(580)1151</p>
-      <p><strong>Fecha:</strong> 6 de octubre de 2020</p>
-    </div>
+        <h2 class="mt">Tabla de capacidades (unificada)</h2>
+        <div id="tableWrap" class="mt"></div>
+        <p class="small muted mt">Nota: celdas editables. Escribe “—” para indicar que no aplica.</p>
+      </div>
+    </section>
+  </main>
 
-    <div class="navigation">
-      <a href="manualtraduccion0.html">⬅ Página Anterior</a>
-      <a href="manualtraduccion1.html">Página Siguiente ➡</a>
-    </div>
-  </div>
+  <footer class="wrap">
+    <p class="small">Fuente: tabla oficial de capacidades del slitter (10/07/2024).</p>
+  </footer>
+
+  <script>
+    // === Datos base (transcripción del cuadro del PDF) ===
+    const strengths = [390, 490, 590, 780, 980, 1180, 1480];
+
+    // Alta velocidad (200 m/min)
+    const highRows = [
+      { t: 0.3, lap: 0.3, vals: ['25×26','25×26','25×26','25×26','25×26','25×26','23×24'] },
+      { t: 0.4, lap: 0.3,   vals: ['25×26','25×26','25×26','25×26','25×26','22×23','18×19'] },
+      { t: 0.6, lap: 0.3,   vals: ['25×26','25×26','25×26','19×20','15×16','16×17','12×13'] },
+      { t: 0.8, lap: 0.3,   vals: ['25×26','25×26','25×26','24×25','19×20','15×16','10×11'] },
+      { t: 1.0, lap: 0.7,  vals: ['25×26','25×26','25×26','24×25','18×19','14×15','11×12'] },
+      { t: 1.2, lap: 0.7,   vals: ['25×26','25×26','24×25','18×19','14×15','11×12','9×10'] },
+      { t: 1.6, lap: 0.7,   vals: ['25×26','23×24','19×20','14×15','11×12','9×10','7×8'] },
+     ];
+    const lowRows = [
+      { t: 2.0, lap: 0.7,   vals: ['23×24','18×19','14×15','10×11','8×9','6×7','5×6'] },
+      { t: 2.3, lap: 0.5,  vals: ['20×21','16×17','13×14','9×10','7×8','6×7','4×5'] },
+      { t: 2.6, lap: 0.5,   vals: ['18×19','14×15','12×13','8×9','6×7','5×6','4x5'] },
+      { t: 3.2, lap: 0.5,   vals: ['16×17','12×13','10×11','7×8','5×6','4×5','3×4'] },
+    ];
+
+    function renderCombinedTable(){
+      const wrap = document.getElementById('tableWrap');
+      wrap.innerHTML = '';
+
+      const table = document.createElement('table');
+      const thead = document.createElement('thead');
+      const trh = document.createElement('tr');
+      ['Espesor t (mm)','Lap','Velocidad','390','490','590','780','980','1180','1480'].forEach(h=>{
+        const th = document.createElement('th'); th.textContent = h; trh.appendChild(th);
+      });
+      thead.appendChild(trh);
+
+      const tbody = document.createElement('tbody');
+
+      // Construimos filas para Alta (200) y Baja (100)
+      [
+        ['Alta', '200 m/min', highRows],
+        ['Baja', '100 m/min', lowRows]
+      ].forEach(([vLabel, vText, rows])=>{
+        rows.forEach(r=>{
+          const tr = document.createElement('tr');
+          const tdT = document.createElement('td'); tdT.textContent = r.t.toFixed(1); tr.appendChild(tdT);
+          const tdL = document.createElement('td'); tdL.textContent = (r.lap!=='' && r.lap!=null) ? r.lap : ''; tr.appendChild(tdL);
+          const tdV = document.createElement('td'); tdV.textContent = vText; tr.appendChild(tdV);
+
+          r.vals.forEach((v,idx)=>{
+            const td = document.createElement('td');
+            td.contentEditable = true; td.spellcheck = false;
+            td.dataset.mpa = strengths[idx];
+            td.textContent = v;
+            tr.appendChild(td);
+          });
+
+          tbody.appendChild(tr);
+        });
+      });
+
+      table.appendChild(thead); table.appendChild(tbody); wrap.appendChild(table);
+    }
+
+    // Inicializa tabla unificada
+    renderCombinedTable();
+  </script>
 </body>
 </html>
